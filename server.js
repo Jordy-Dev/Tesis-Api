@@ -15,10 +15,10 @@ connectDB();
 
 const app = express();
 
-// Configurar rate limiting
+// Configurar rate limiting (más permisivo)
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutos
-  max: 100, // máximo 100 requests por ventana
+  windowMs: 1 * 60 * 1000, // 1 minuto
+  max: 120, // máximo 120 requests por minuto por IP
   message: {
     success: false,
     message: 'Demasiadas solicitudes desde esta IP, inténtalo de nuevo más tarde.'
